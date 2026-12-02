@@ -460,9 +460,7 @@ proxy-groups:
       - Taiwan
       - Singapore
       - United States American
-      - Japan
-      - United Kingdom
-      - Turkey
+      - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Disney+.png
 
   # 中國大陸策略組
