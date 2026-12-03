@@ -1157,6 +1157,7 @@ rules:
   - RULE-SET,GitHub-rules,工具類｜Artificial intelligence
   - RULE-SET,Gemini-rules,工具類｜Artificial intelligence
   - RULE-SET,Geminis-rules,工具類｜Artificial intelligence
+  - DOMAIN,gemini.gstatic.com,工具類｜Artificial Intelligence
   - RULE-SET,Claude-rules,工具類｜Artificial intelligence
   - RULE-SET,OpenAI-rules,工具類｜Artificial intelligence
 
