@@ -912,6 +912,23 @@ rule-providers:
 
 
     #工具類｜Artificial intelligence規則
+  Gemini-rules:
+    behavior: classical
+    interval: 86400
+    name: Gemini
+    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/Gemini.yaml
+
+  Claude-rules:
+    behavior: classical
+    interval: 86400
+    name: GitHub
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml
+
+  OpenAI-rules:
+    behavior: classical
+    interval: 86400
+    name: GitHub
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
   Google-rules:
     behavior: classical
     interval: 86400
@@ -937,30 +954,6 @@ rule-providers:
     name: GitHub
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml
 
-  Gemini-rules:
-    behavior: classical
-    interval: 86400
-    name: GitHub
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.yaml
-
-  Geminis-rules:
-    type: http
-    behavior: classical
-    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Gemini/Gemini.yaml"
-    path: ./rules/gemini.yaml
-    interval: 86400
-
-  Claude-rules:
-    behavior: classical
-    interval: 86400
-    name: GitHub
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml
-
-  OpenAI-rules:
-    behavior: classical
-    interval: 86400
-    name: GitHub
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
 
     #鹹嘢規則
   MissAV-rules:
@@ -1150,16 +1143,14 @@ rules:
   # Speedtest分流規則引用
   - RULE-SET,Speedtest-rules,Speedtest
 
-  # 工具類｜Artificial intelligence分流規則引用
-  - RULE-SET,Google-rules,工具類｜Artificial intelligence
-  - RULE-SET,Googles-rules,工具類｜Artificial intelligence
-  - RULE-SET,Microsoft-rules,工具類｜Artificial intelligence
-  - RULE-SET,GitHub-rules,工具類｜Artificial intelligence
+  # 工具類｜Artificial intelligence 分流規則引用
   - RULE-SET,Gemini-rules,工具類｜Artificial intelligence
-  - RULE-SET,Geminis-rules,工具類｜Artificial intelligence
-  - DOMAIN,gemini.gstatic.com,工具類｜Artificial Intelligence
   - RULE-SET,Claude-rules,工具類｜Artificial intelligence
   - RULE-SET,OpenAI-rules,工具類｜Artificial intelligence
+  - RULE-SET,Google-rules,工具類｜Artificial intelligence
+  - RULE-SET,Microsoft-rules,工具類｜Artificial intelligence
+  - RULE-SET,GitHub-rules,工具類｜Artificial intelligence
+
 
   # 境外分流規則引用
   - RULE-SET,ArtStation-rules,Outside
