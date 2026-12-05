@@ -1047,8 +1047,8 @@ rules:
   - PROCESS-NAME,Stash,Hong Kong
   - PROCESS-NAME,GitHub,工具類｜Artificial intelligence
   - PROCESS-NAME,Gemini,工具類｜Artificial intelligence
-  - PROCESS-NAME,Gemini,工具類｜Artificial intelligence
-  - PROCESS-NAME,OpenAI,工具類｜Artificial intelligence
+  - PROCESS-NAME,ChatGPT Classic,工具類｜Artificial intelligence
+  - PROCESS-NAME,Claude,工具類｜Artificial intelligence
   
   # 插件ban分流規則
   - DOMAIN,149.88.82.119:80,REJECT
