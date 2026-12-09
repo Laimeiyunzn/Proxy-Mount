@@ -15,3 +15,6 @@ payload:
   - DOMAIN-SUFFIX,lucasfilm.okta.com
   - DOMAIN-SUFFIX,atris.media
   - DOMAIN-SUFFIX,amazonaws.com
+  - DOMAIN-KEYWORD,atris
+  - DOMAIN-KEYWORD,lucasfilm
+  - DOMAIN-SUFFIX,ok2static2.oktacdn.com
