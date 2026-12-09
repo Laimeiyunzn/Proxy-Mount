@@ -11,6 +11,7 @@ payload:
   - DOMAIN,lucasfilm.okta.com
   - DOMAIN,atris.media
   - DOMAIN,events.atris.media
+  - DOMAIN,la.vpams.com
   - DOMAIN-SUFFIX,lucasfilm.okta.com
   - DOMAIN-SUFFIX,atris.media
   - DOMAIN-SUFFIX,amazonaws.com
