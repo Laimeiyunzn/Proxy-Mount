@@ -1,0 +1,10 @@
+# NAME: Lucasfilm Entertainment Companies, LTD - 
+# AUTHOR: Laimeiyunzn
+# REPO: https://github.com/Laimeiyunzn/Proxy-Mount
+# UPDATED: 2026-12-09 10:03:56
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 0
+# TOTAL: 2
+payload:
+  - DOMAIN,lucasfilm.okta.com
+  - DOMAIN,atris.media
