@@ -936,7 +936,7 @@ rule-providers:
     behavior: classical
     interval: 86400
     name: Artificial intelligence Group
-    url: https://testingcf.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/stash/global.list
+    url: https://testingcf.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/clash/global.yaml
     
   Google-rules:
     behavior: classical
@@ -1149,6 +1149,7 @@ rules:
 
   # 工具類｜Artificial intelligence 分流規則引用
   - RULE-SET,Artificial intelligence group-rules,工具類｜Artificial intelligence
+  - RULE-SET,Artificial intelligence Group,工具類｜Artificial intelligence
   - RULE-SET,Google-rules,工具類｜Artificial intelligence
   - RULE-SET,Microsoft-rules,工具類｜Artificial intelligence
   - RULE-SET,GitHub-rules,工具類｜Artificial intelligence
