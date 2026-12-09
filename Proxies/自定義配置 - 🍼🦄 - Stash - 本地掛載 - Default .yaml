@@ -928,7 +928,7 @@ rule-providers:
     behavior: classical
     interval: 86400
     name: Lucasfilm Entertainment Companies, LTD｜atris.media
-    url: https://github.com/Laimeiyunzn/Proxy-Mount/raw/refs/heads/Proxies/Rules/©%EF%B8%8FLFL.yaml
+    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/©%EF%B8%8FLFL.yaml
 
 
     #工具類｜Artificial intelligence規則
@@ -1163,7 +1163,7 @@ rules:
   - RULE-SET,Speedtest-rules,Speedtest
 
   # Lucasfilm Entertainment Companies, LTD｜atris.media 分流規則引用
-  - RULE-SET,Lucasfilm Entertainment Companies, LTD｜atris.media-rules, LTD｜atris.media
+  - RULE-SET,Lucasfilm Entertainment Companies, LTD｜atris.media-rules, Lucasfilm Entertainment Companies, LTD｜atris.media
 
   # 工具類｜Artificial intelligence 分流規則引用
   - RULE-SET,Gemini-rules,工具類｜Artificial intelligence
