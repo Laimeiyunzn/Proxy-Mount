@@ -936,7 +936,7 @@ rule-providers:
     behavior: classical
     interval: 86400
     name: Artificial intelligence Group
-    url: https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/stash/global.list
+    url: https://testingcf.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/stash/global.list
     
   Google-rules:
     behavior: classical
