@@ -949,18 +949,12 @@ rule-providers:
     interval: 86400
     name: GitHub
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
+    
   Google-rules:
     behavior: classical
     interval: 86400
     name: Google
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Google/Google.yaml
-
-  Googles-rules:
-    type: http
-    behavior: classical
-    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml"
-    path: ./rules/google.yaml
-    interval: 86400
 
   Microsoft-rules:
     behavior: classical
