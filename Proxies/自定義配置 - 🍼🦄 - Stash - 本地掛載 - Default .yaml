@@ -1150,7 +1150,7 @@ rules:
   # 工具類｜Artificial intelligence 分流規則引用
   - RULE-SET,Artificial intelligence group-rules,工具類｜Artificial intelligence
   - RULE-SET,Artificial intelligence Group,工具類｜Artificial intelligence
-  - RULE-SET,Google-rules,工具類｜Artificial intelligence
+  #- RULE-SET,Google-rules,工具類｜Artificial intelligence
   - RULE-SET,Microsoft-rules,工具類｜Artificial intelligence
   - RULE-SET,GitHub-rules,工具類｜Artificial intelligence
 
