@@ -2,9 +2,12 @@
 # AUTHOR: Laimeiyunzn
 # REPO: https://github.com/Laimeiyunzn/Proxy-Mount
 # UPDATED: 2026-12-09 10:03:56
-# DOMAIN: 2
-# DOMAIN-SUFFIX: 0
-# TOTAL: 2
+# DOMAIN: 3
+# DOMAIN-SUFFIX: 2
+# TOTAL: 5
 payload:
   - DOMAIN,lucasfilm.okta.com
   - DOMAIN,atris.media
+  - DOMAIN,events.atris.media
+  - DOMAIN-SUFFIX,lucasfilm.okta.com
+  - DOMAIN-SUFFIX,atris.media
