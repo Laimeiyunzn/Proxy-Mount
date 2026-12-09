@@ -924,7 +924,7 @@ rule-providers:
 
     
     #Lucasfilm Entertainment Companies, LTD｜atris.media規則
-    Lucasfilm Entertainment Companies, LTD｜atris.media-rules:
+  Lucasfilm Entertainment Companies, LTD｜atris.media-rules:
     behavior: classical
     interval: 86400
     name: Lucasfilm Entertainment Companies, LTD｜atris.media
