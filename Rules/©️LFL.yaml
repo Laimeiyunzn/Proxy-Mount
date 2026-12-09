@@ -14,6 +14,8 @@ payload:
   - DOMAIN,la.vpams.com
   - DOMAIN-SUFFIX,lucasfilm.okta.com
   - DOMAIN-SUFFIX,atris.media
+  - DOMAIN-SUFFIX,okta.com
+  - DOMAIN-SUFFIX,lucasfilm.okta
   - DOMAIN-SUFFIX,amazonaws.com
   - DOMAIN-KEYWORD,atris
   - DOMAIN-KEYWORD,lucasfilm
