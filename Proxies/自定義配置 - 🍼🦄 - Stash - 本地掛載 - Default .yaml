@@ -928,7 +928,7 @@ rule-providers:
     behavior: classical
     interval: 86400
     name: Lucasfilm Entertainment Companies, LTD｜atris.media
-    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/©%EF%B8%8FLFL.yaml
+    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Rules/©%EF%B8%8FLFL.yaml
 
 
     #工具類｜Artificial intelligence規則
@@ -936,7 +936,7 @@ rule-providers:
     behavior: classical
     interval: 86400
     name: Gemini
-    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/Gemini.yaml
+    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Rules/Gemini.yaml
 
   Claude-rules:
     behavior: classical
