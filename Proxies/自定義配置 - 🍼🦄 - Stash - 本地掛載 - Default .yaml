@@ -1054,6 +1054,15 @@ rules:
   # 插件ban分流規則
   - DOMAIN,149.88.82.119:80,REJECT
 
+  # Lucasfilm Entertainment Companies, LTD｜atris.media 分流規則引用
+  - RULE-SET,Lucasfilm Entertainment Companies, LTD｜atris.media-rules, Lucasfilm Entertainment Companies, LTD｜atris.media
+
+  # 工具類｜Artificial intelligence 分流規則引用
+  - RULE-SET,Artificial intelligence group-rules,工具類｜Artificial intelligence
+  #- RULE-SET,Google-rules,工具類｜Artificial intelligence
+  - RULE-SET,Microsoft-rules,工具類｜Artificial intelligence
+  - RULE-SET,GitHub-rules,工具類｜Artificial intelligence
+
   # Apple分流規則引用
   - RULE-SET,Apple-rules,Apple
   - RULE-SET,Apple Domain-rules,Apple
@@ -1143,17 +1152,6 @@ rules:
 
   # Speedtest分流規則引用
   - RULE-SET,Speedtest-rules,Speedtest
-
-  # Lucasfilm Entertainment Companies, LTD｜atris.media 分流規則引用
-  - RULE-SET,Lucasfilm Entertainment Companies, LTD｜atris.media-rules, Lucasfilm Entertainment Companies, LTD｜atris.media
-
-  # 工具類｜Artificial intelligence 分流規則引用
-  - RULE-SET,Artificial intelligence group-rules,工具類｜Artificial intelligence
-  - RULE-SET,Artificial intelligence Group,工具類｜Artificial intelligence
-  #- RULE-SET,Google-rules,工具類｜Artificial intelligence
-  - RULE-SET,Microsoft-rules,工具類｜Artificial intelligence
-  - RULE-SET,GitHub-rules,工具類｜Artificial intelligence
-
 
   # 境外分流規則引用
   - RULE-SET,ArtStation-rules,Outside
