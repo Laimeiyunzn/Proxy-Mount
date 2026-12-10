@@ -1,12 +1,3 @@
-name: |-
-  🌐 Tailscale-Bypass
-desc: |-
-  Tailscale 內網穿透 屏蔽
-icon: |-
-  https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Stoverride/Picture/Tailscale.png
-category: |-
-  Tailscale 內網穿透 屏蔽
-
 function main(config) {
   config.tun = config.tun || {};
   
