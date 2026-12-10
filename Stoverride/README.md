@@ -1,3 +1,6 @@
+🌐 Tailscale 內網穿透 屏蔽
+https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Stoverride/Tailscale.stoverride
+
 📺 BiliBili:  Pro🏆
 https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Stoverride/BiliBili.Pro.stoverride
 
