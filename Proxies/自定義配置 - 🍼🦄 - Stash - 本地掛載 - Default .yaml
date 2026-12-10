@@ -55,7 +55,13 @@ dns:
     - '*.battlenet.com'
     - '*.blzstatic.cn'
     - '*.battle.net'
-
+  tun:
+  skip-route:
+    - 100.64.0.0/10
+    - fd7a:115c:a1e0::/48
+  skip-process:
+    - Tailscale
+    - tailscaled
 
 
 #遠程網絡代理供應商
