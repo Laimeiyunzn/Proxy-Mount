@@ -11,10 +11,10 @@ allow-lan: true
 bind-address: '*'
 
 # 模式:rule（規則） / global（全局代理）/ direct（全局直連）
-mode: Rule
+mode: rule
 
 # 日誌級別（日誌輸出級別：分級如後silent / info / warning / error / debug級別越高日誌輸出量越大）
-log-level: silent
+log-level: warning
 
 # 外部控制器
 external-controller: 127.0.0.1:9090
@@ -31,27 +31,30 @@ dns:
     - 119.28.28.28
     - 223.5.5.5
     - 223.6.6.6
-    - system
   # DoH服務器
   nameserver:
     - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   # 列表中的域名將不會被解析為fake ip，這些域名相關的解析請求將會返回它們真實的IP地址
-  fake-ip-filter: null
-  #- '*.lan'
-  #- localhost.ptlogin2.qq.com
-  #- '+.srv.nintendo.net'
-  #- '+.stun.playstation.net'
-  #- '+.msftconnecttest.com'
-  #- '+.msftncsi.com'
-  #- '+.xboxlive.com'
-  #- 'msftconnecttest.com'
-  #- 'xbox.*.microsoft.com'
-  #- '*.battlenet.com.cn'
-  #- '*.battlenet.com'
-  #- '*.blzstatic.cn'
-  #- '*.battle.net'
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - 'time.*.com'
+    - 'ntp.*.com'
+    - localhost.ptlogin2.qq.com
+    - '+.srv.nintendo.net'
+    - '+.stun.playstation.net'
+    - '+.msftconnecttest.com'
+    - '+.msftncsi.com'
+    - '+.xboxlive.com'
+    - 'msftconnecttest.com'
+    - 'xbox.*.microsoft.com'
+    - '*.battlenet.com.cn'
+    - '*.battlenet.com'
+    - '*.blzstatic.cn'
+    - '*.battle.net'
 
 
 
@@ -69,18 +72,18 @@ proxy-providers:
     #interval: 600
 
   # 3.代理供應商
-    #Share Centre Pro Proxy:
+  #Share Centre Pro Proxy:
     #url: xxx
 #添加新的的網絡代理供應商「xxx」處填入
 
   # 4.代理供應商
-    #本地掛載:
+  #本地掛載:
     #url: xxx
     #interval: 600
 #添加新的的網絡代理供應商「xxx」處填入
 
   # 5.代理供應商
-    #本地掛載:
+  #本地掛載:
     #url: xxx
     #interval: 600
 #添加新的的網絡代理供應商「xxx」處填入
@@ -88,7 +91,6 @@ proxy-providers:
 
 # 策略組
 proxy-groups:
-
 
   # 基於網路分組
 
@@ -103,6 +105,7 @@ proxy-groups:
       - Japan
       - United Kingdom
       - Germany
+      - France
       - Russia
       - Canada
       - South Korea
@@ -120,12 +123,10 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Hong_Kong.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     lazy: true
     tolerance: 50
-    include-all: true
     filter: 香港|港|🇭🇰|HK|(?i)Hong Kong
 
   # HK GAME 策略組
@@ -134,12 +135,10 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Game.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     lazy: true
     tolerance: 50
-    include-all: true
     filter: 香港|港|🇭🇰|HK|(?i)Hong Kong
 
   # 澳門策略組
@@ -148,12 +147,10 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Macao.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     lazy: true
     tolerance: 50
-    include-all: true
     filter: 澳門|澳门|🇲🇴|MO|(?i)Macau
 
   # 台灣策略組
@@ -162,26 +159,22 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Taiwan.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     lazy: true
     tolerance: 50
-    include-all: true
-    filter: 台|台灣|台湾|台北|新竹|台中|桃园|台南|高雄|花莲|🇨🇳|🇼🇸|TW|(?i)Taiwan
+    filter: 台|台灣|台湾|台北|新竹|台中|桃园|台南|高雄|花莲|🇹🇼|🇼🇸|TW|(?i)Taiwan
 
-    #新加坡策略組
+  # 新加坡策略組
   - name: Singapore
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Singapore.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     lazy: true
     tolerance: 50
-    include-all: true
     filter: 新加坡|坡|獅城|狮城|🇸🇬|SG|(?i)Singapore
 
   # 美國策略組
@@ -190,13 +183,11 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/United_States.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     lazy: true
     tolerance: 50
-    include-all: true
-    filter: 美|美国|美國|波特兰|达拉斯|俄勒冈|凤凰城|费力蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥| 美|🇺🇸|US|(?i)United States American
+    filter: 美|美国|美國|波特兰|达拉斯|俄勒冈|凤凰城|费力蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|🇺🇸|US|(?i)United States
 
   # 日本策略組
   - name: Japan
@@ -204,14 +195,12 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Japan.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     hidden: true
     lazy: true
     tolerance: 50
-    include-all: true
-    filter: 日|日本|東京|川日|大阪|泉日|埼玉|沪日|深日|Japan|名古屋|福冈|仙台|京都|🇯🇵|JP|(?i)Japan
+    filter: 日|日本|東京|川日|大阪|泉日|埼玉|沪日|深日|名古屋|福冈|仙台|京都|🇯🇵|JP|(?i)Japan
 
   # 英國策略組
   - name: United Kingdom
@@ -219,13 +208,11 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/United_Kingdom.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     hidden: true
     lazy: true
     tolerance: 50
-    include-all: true
     filter: 英|英國|英国|🇬🇧|UK|(?i)United Kingdom
 
   # 德國策略組
@@ -234,14 +221,12 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Germany.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     hidden: true
     lazy: true
     tolerance: 50
-    include-all: true
-    filter: 德|德國|德国|🇩🇪|GE|(?i)Germany
+    filter: 德|德國|德国|🇩🇪|DE|(?i)Germany
 
   # 法國策略組
   - name: France
@@ -249,13 +234,11 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/France.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     hidden: true
     lazy: true
     tolerance: 50
-    include-all: true
     filter: 法|法國|法国|🇫🇷|FR|(?i)France
 
   # 俄羅斯策略組
@@ -264,13 +247,11 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Russia.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     hidden: true
     lazy: true
     tolerance: 50
-    include-all: true
     filter: 俄|俄羅斯|俄罗斯|🇷🇺|RU|(?i)Russia
 
   # 加拿大策略組
@@ -279,13 +260,11 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Canada.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     hidden: true
     lazy: true
     tolerance: 50
-    include-all: true
     filter: 加|加拿大|🇨🇦|CAN|(?i)Canada
 
   # 韓國策略組
@@ -294,13 +273,11 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Korea.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     hidden: true
     lazy: true
     tolerance: 50
-    include-all: true
     filter: 韓|韓國|韩|韩国|🇰🇷|KR|(?i)South Korea
 
   # 土耳其策略組
@@ -309,29 +286,25 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Turkey.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     hidden: true
     lazy: true
     tolerance: 50
-    include-all: true
-    filter: 土|土耳其|土耳其|TR|(?i)Turkey
+    filter: 土|土耳其|🇹🇷|TR|(?i)Turkey
 
-    #其他國家策略組
+  # 其他國家策略組
   - name: Other Country
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/United_Nations.png
     use:
       - 🍼🦄️
-      - FreeProxy
-      #-
+      #- FreeProxy
     interval: 120
     hidden: true
     lazy: true
     tolerance: 50
-    include-all: true
-    filter: 加拿大|🇨🇦|荷兰|🇳🇱|迪拜|🇦🇪|悉尼|🇦🇺|越南|🇻🇳|柬埔寨|🇰🇭|埃及|🇪🇬|印度|🇮🇳|阿根廷|🇦🇷|巴西|🇧🇷|泰国|🇹🇭|波兰|🇵🇱|乌克兰|🇺🇦|缅甸|🇲🇲|菲律宾|🇵🇭|马来西亚|🇲🇾|巴基斯坦|🇵🇰|印尼|🇮🇩|
+    filter: 加拿大|🇨🇦|荷兰|🇳🇱|迪拜|🇦🇪|悉尼|🇦🇺|越南|🇻🇳|柬埔寨|🇰🇭|埃及|🇪🇬|印度|🇮🇳|阿根廷|🇦🇷|巴西|🇧🇷|泰国|🇹🇭|波兰|🇵🇱|乌克兰|🇺🇦|缅甸|🇲🇲|菲律宾|🇵🇭|马来西亚|🇲🇾|巴基斯坦|🇵🇰|印尼|🇮🇩
 
 
   # 基於策略分組
@@ -349,12 +322,12 @@ proxy-groups:
   - name: 小紅書
     type: select
     proxies:
+      - DIRECT
       - Hong Kong
       - Macau
       - Singapore
       - United States American
       - 手動全局「全球網絡」
-      - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Dinosaur.png
 
   # GAME 策略組
@@ -364,6 +337,7 @@ proxy-groups:
       - HK GAME
       - Hong Kong
       - Macau
+      - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Game.png
 
   # LOLM 策略組
@@ -389,11 +363,11 @@ proxy-groups:
   - name: Bilibili
     type: select
     proxies:
+      - DIRECT
       - Hong Kong
       - Macau
       - United States American
       - Germany
-      - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/bilibili.png
 
   # Wikipedia策略組
@@ -419,23 +393,23 @@ proxy-groups:
       - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Auto.png
 
-  # 工具類策略組
+  # 工具類策略組（默認優先美/新/台/日，避免 Gemini/Claude/OpenAI 命中港澳報地區限制）
   - name: 工具類｜Artificial Intelligence
     type: select
     proxies:
       - Hong Kong
       - Macau
-      - Singapore
       - United States American
+      - Singapore
+      - Taiwan
       - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Stack.png
 
-  # Lucasfilm Entertainment Companies, LTD｜atris.media策略組
-  - name: Lucasfilm Entertainment Companies, LTD｜atris.media
+  # Lucasfilm Entertainment Companies LTD｜atris.media策略組
+  - name: Lucasfilm Entertainment Companies LTD｜atris.media
     type: select
     proxies:
       - Hong Kong
-      - Macau
       - Singapore
       - United States American
       - Japan
@@ -477,9 +451,10 @@ proxy-groups:
 
   # 中國大陸策略組
   - name: 中國大陸
-    type: url-test
+    type: select
     proxies:
       - DIRECT
+      - Hong Kong
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/China_Map.png
 
   # 境外策略組
@@ -494,6 +469,7 @@ proxy-groups:
       - Japan
       - United Kingdom
       - Germany
+      - France
       - Russia
       - Canada
       - South Korea
@@ -528,6 +504,31 @@ proxy-groups:
 #遠程訂閱規則集合
 rule-providers:
 
+  #工具類｜Artificial intelligence規則
+  Artificial intelligence group-rules:
+    behavior: classical
+    interval: 86400
+    name: Artificial intelligence Group
+    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/Artificial%20intelligence.yaml
+
+  Google-rules:
+    behavior: classical
+    interval: 86400
+    name: Google
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Google/Google.yaml
+
+  Microsoft-rules:
+    behavior: classical
+    interval: 86400
+    name: Microsoft
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Microsoft/Microsoft.yaml
+
+  GitHub-rules:
+    behavior: classical
+    interval: 86400
+    name: GitHub
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml
+
 
   #Apple規則
   Apple-rules:
@@ -539,108 +540,107 @@ rule-providers:
   Apple Domain-rules:
     behavior: domain
     interval: 86400
-    name: Apple
+    name: Apple Domain
     url: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Clash/Apple/Apple_Domain.yaml
 
   iCloud Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: iCloud
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iCloud/iCloud.yaml
 
   FitnessPlus Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: FitnessPlus
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/FitnessPlus/FitnessPlus.yaml
 
   AppleMail Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleMail
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleMail/AppleMail.yaml
 
   AppleMusic Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleMusic
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleMusic/AppleMusic.yaml
 
   AppleNews Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleNews
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleNews/AppleNews.yaml
 
   AppleTV Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleTV
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleTV/AppleTV.yaml
 
   Siri Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: Siri
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Siri/Siri.yaml
 
   TestFlight Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: TestFlight
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TestFlight/TestFlight.yaml
 
   尋找 Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: FindMy
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/FindMy/FindMy.yaml
 
   AppleProxy Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleProxy
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleProxy/AppleProxy.yaml
 
   iCloudPrivateRelay Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: iCloudPrivateRelay
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iCloudPrivateRelay/iCloudPrivateRelay.yaml
 
   AppleDev Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleDev
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleDev/AppleDev.yaml
 
   AppleID Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleID
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleID/AppleID.yaml
 
   AppleFirmware Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleFirmware
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleFirmware/AppleFirmware.yaml
 
   AppleHardware Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleHardware
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleHardware/AppleHardware.yaml
-  
+
   AppleMedia Domain-rules:
-    behavior: domain
+    behavior: classical
     interval: 86400
-    name: Apple
+    name: AppleMedia
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleMedia/AppleMedia.yaml
 
 
-
-    #廣告攔截規則
+  #廣告攔截規則
   #AD-REJET-rules:
     #behavior: classical
     #interval: 86400
@@ -667,7 +667,7 @@ rule-providers:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AdvertisingLite/AdvertisingLite.yaml
 
 
-    #LOLM規則
+  #LOLM規則
   LOLM-rules:
     behavior: classical
     interval: 86400
@@ -675,7 +675,7 @@ rule-providers:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Game/TencentLoLMobile/TencentLoLMobile.yaml
 
 
-    #Bilibili規則
+  #Bilibili規則
   Bilibili-rules:
     behavior: classical
     interval: 86400
@@ -689,7 +689,7 @@ rule-providers:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBiliIntl/BiliBiliIntl.yaml
 
 
-    #小紅書規則
+  #小紅書規則
   小紅書-rules:
     behavior: classical
     interval: 86400
@@ -697,15 +697,15 @@ rule-providers:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/XiaoHongShu/XiaoHongShu.yaml
 
 
-    #抖音規則
+  #抖音規則
   抖音-rules:
     behavior: classical
     interval: 86400
-    name: XiaoHongShu
+    name: DouYin
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DouYin/DouYin.yaml
 
 
-    #GAME規則
+  #GAME規則
   Steam-rules:
     behavior: classical
     interval: 86400
@@ -760,7 +760,8 @@ rule-providers:
     name: Riot
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Riot/Riot.yaml
 
-    #HKMedia規則
+
+  #HKMedia規則
   TVB-rules:
     behavior: classical
     interval: 86400
@@ -785,7 +786,8 @@ rule-providers:
     name: HK01
     url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Rules/HK01.yaml
 
-    #社交媒體規則
+
+  #社交媒體規則
   Facebook-rules:
     behavior: classical
     interval: 86400
@@ -829,7 +831,7 @@ rule-providers:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Reddit/Reddit.yaml
 
 
-    #流媒體規則
+  #流媒體規則
   TikTok-rules:
     behavior: classical
     interval: 86400
@@ -857,7 +859,7 @@ rule-providers:
   HBO Asia-rules:
     behavior: classical
     interval: 86400
-    name: HBO
+    name: HBO Asia
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/HBOAsia/HBOAsia.yaml
 
   HBO USA-rules:
@@ -913,51 +915,25 @@ rule-providers:
     interval: 86400
     name: Spotify
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Spotify/Spotify.yaml
-  
 
-    #Speedtest規則
+
+  #Speedtest規則
   Speedtest-rules:
     behavior: classical
     interval: 86400
     name: Speedtest
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Speedtest/Speedtest.yaml
 
-    
-    #Lucasfilm Entertainment Companies, LTD｜atris.media規則
-  Lucasfilm Entertainment Companies, LTD｜atris.media-rules:
+
+  #Lucasfilm Entertainment Companies LTD｜atris.media規則
+  Lucasfilm Entertainment Companies LTD｜atris.media-rules:
     behavior: classical
     interval: 86400
-    name: Lucasfilm Entertainment Companies, LTD｜atris.media
+    name: Lucasfilm Entertainment Companies LTD｜atris.media
     url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Rules/©%EF%B8%8FLFL.yaml
 
 
-    #工具類｜Artificial intelligence規則
-  Artificial intelligence group-rules:
-    behavior: classical
-    interval: 86400
-    name: Artificial intelligence Group
-    url: https://testingcf.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/clash/global.yaml
-    
-  Google-rules:
-    behavior: classical
-    interval: 86400
-    name: Google
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Google/Google.yaml
-
-  Microsoft-rules:
-    behavior: classical
-    interval: 86400
-    name: Microsoft
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Microsoft/Microsoft.yaml
-
-  GitHub-rules:
-    behavior: classical
-    interval: 86400
-    name: GitHub
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml
-
-
-    #鹹嘢規則
+  #鹹嘢規則
   MissAV-rules:
     behavior: classical
     interval: 86400
@@ -973,11 +949,11 @@ rule-providers:
   iyaofans-rules:
     behavior: classical
     interval: 86400
-    name: MissAV
+    name: iyaofans
     url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Rules/iyaofans.yaml
 
 
-    #Wikipedia規則
+  #Wikipedia規則
   Wikipedia-rules:
     behavior: classical
     interval: 86400
@@ -985,7 +961,7 @@ rule-providers:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Wikipedia/Wikipedia.yaml
 
 
-    #微博規則
+  #微博規則
   Weibo-rules:
     behavior: classical
     interval: 86400
@@ -993,7 +969,7 @@ rule-providers:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Weibo/Weibo.yaml
 
 
-    #境外分流規則
+  #境外分流規則
   ArtStation-rules:
     behavior: classical
     interval: 86400
@@ -1013,28 +989,24 @@ rule-providers:
     url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/Toy-People.yaml
 
 
-    #境外分流規則
- #Test
-
-
-    #中國大陸通用規則
+  #中國大陸通用規則
   #ASN-CN-rules:
     #behavior: classical
     #interval: 86400
     #name: ASN-CN
     #url: https://yfamily.vercel.app/rule/ASN-CN.list
 
-  #Mainland-rules:
-    #behavior: classical
-    #interval: 86400
-    #name: Mainland
-    #url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/China/China.yaml
+  Mainland-rules:
+    behavior: classical
+    interval: 86400
+    name: Mainland
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/China/China.yaml
 
-  #Mainland IP-rules:
-    #behavior: ipcidr
-    #interval: 86400
-    #name: Mainland IP
-    #url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/ChinaIPs/ChinaIPs_IP.yaml
+  Mainland IP-rules:
+    behavior: ipcidr
+    interval: 86400
+    name: Mainland IP
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/ChinaIPs/ChinaIPs_IP.yaml
 
   #Mainland Domain-rules:
     #behavior: domain
@@ -1045,23 +1017,31 @@ rule-providers:
 
 #分流規則引用
 rules:
+  # 局域網直連（確保內網設備與 SMB 共享不走代理）
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+
   # 軟件分流規則
   #- PROCESS-NAME,Stash,Hong Kong
-  #- PROCESS-NAME,Gemini,工具類｜Artificial intelligence
-  #- PROCESS-NAME,ChatGPT Classic,工具類｜Artificial intelligence
-  #- PROCESS-NAME,Claude,工具類｜Artificial intelligence
-  
+  #- PROCESS-NAME,Gemini,工具類｜Artificial Intelligence
+  #- PROCESS-NAME,ChatGPT Classic,工具類｜Artificial Intelligence
+  #- PROCESS-NAME,Claude,工具類｜Artificial Intelligence
+
   # 插件ban分流規則
-  - DOMAIN,149.88.82.119:80,REJECT
+  - IP-CIDR,149.88.82.119/32,REJECT,no-resolve
 
-  # Lucasfilm Entertainment Companies, LTD｜atris.media 分流規則引用
-  - RULE-SET,Lucasfilm Entertainment Companies, LTD｜atris.media-rules, Lucasfilm Entertainment Companies, LTD｜atris.media
+  # Lucasfilm Entertainment Companies LTD｜atris.media 分流規則引用
+  - RULE-SET,Lucasfilm Entertainment Companies LTD｜atris.media-rules,Lucasfilm Entertainment Companies LTD｜atris.media
 
-  # 工具類｜Artificial intelligence 分流規則引用
-  - RULE-SET,Artificial intelligence group-rules,工具類｜Artificial intelligence
-  #- RULE-SET,Google-rules,工具類｜Artificial intelligence
-  - RULE-SET,Microsoft-rules,工具類｜Artificial intelligence
-  - RULE-SET,GitHub-rules,工具類｜Artificial intelligence
+  # 防大流量下載誤傷 AI 節點
+  - DOMAIN,storage.googleapis.com,Outside
+
+  # 工具類｜Artificial Intelligence 分流規則引用
+  - RULE-SET,Artificial intelligence group-rules,工具類｜Artificial Intelligence
+  - RULE-SET,Microsoft-rules,工具類｜Artificial Intelligence
+  - RULE-SET,GitHub-rules,工具類｜Artificial Intelligence
 
   # Apple分流規則引用
   - RULE-SET,Apple-rules,Apple
@@ -1102,20 +1082,22 @@ rules:
   - RULE-SET,Bilibili-rules,Bilibili
   - RULE-SET,BilibiliIntl-rules,Bilibili
 
-  # Hong Kong GAME分流規則引用
-  - RULE-SET,Steam-rules,HK GAME
-  - RULE-SET,EA-rules,HK GAME
-  - RULE-SET,Rockstar-rules,HK GAME
-  - RULE-SET,WildRift-rules,HK GAME
-  - RULE-SET,PlayStation-rules,HK GAME
-  - RULE-SET,Ubisoft-rules,HK GAME
-  - RULE-SET,Riot-rules,HK GAME
+  # GAME分流規則引用（指向 GAME 策略組，默認走 HK GAME 且支持手動切換）
+  - RULE-SET,Steam-rules,GAME
+  - RULE-SET,EA-rules,GAME
+  - RULE-SET,Rockstar-rules,GAME
+  - RULE-SET,Xbox-rules,GAME
+  - RULE-SET,WildRift-rules,GAME
+  - RULE-SET,PlayStation-rules,GAME
+  - RULE-SET,Epic-rules,GAME
+  - RULE-SET,Ubisoft-rules,GAME
+  - RULE-SET,Riot-rules,GAME
 
-  # HKMedia分流規則引用
-  - RULE-SET,TVB-rules,Hong Kong
-  - RULE-SET,myTVSUPER-rules,Hong Kong
-  - RULE-SET,ViuTV-rules,Hong Kong
-  - RULE-SET,HK01-rules,Hong Kong
+  # HKMedia分流規則引用（指向 港澳 Media 策略組）
+  - RULE-SET,TVB-rules,港澳 Media
+  - RULE-SET,myTVSUPER-rules,港澳 Media
+  - RULE-SET,ViuTV-rules,港澳 Media
+  - RULE-SET,HK01-rules,港澳 Media
 
   # 社交媒體分流規則引用
   - RULE-SET,Facebook-rules,社交媒體
@@ -1126,7 +1108,7 @@ rules:
   - RULE-SET,Reddit-rules,社交媒體
   - RULE-SET,Telegram-rules,Telegram
 
-  # 流媒體分流規則引用
+  # 流媒體分流規則引用（置於 Google 之前，確保 YouTube 走流媒體而非被 Google 搶走）
   - RULE-SET,TikTok-rules,流媒體
   - RULE-SET,Netflix-rules,流媒體
   - RULE-SET,Disney+-rules,流媒體
@@ -1141,6 +1123,9 @@ rules:
   - RULE-SET,Twitch-rules,流媒體
   - RULE-SET,AmazonPrimeVideo-rules,流媒體
   - RULE-SET,Spotify-rules,流媒體
+
+  # Google 基礎服務（跟隨 AI 策略組，避免 Gemini 賬號驗證與對話地區分裂）
+  - RULE-SET,Google-rules,工具類｜Artificial Intelligence
 
   # 鹹嘢 分流規則引用
   - RULE-SET,MissAV-rules,鹹嘢
@@ -1163,20 +1148,15 @@ rules:
   #- DOMAIN,GlobalMedia Domain-rules,Outside
 
   # 中國大陸規則引用
+  - RULE-SET,Weibo-rules,中國大陸
   #- RULE-SET,ASN-CN-rules,中國大陸
-  # Mainland-rules
-  # RULE-SET,Mainland-rules,中國大陸
-  #- DOMAIN,Mainland Domain-rules,中國大陸
-  #- IP-CIDR,Mainland IP-rules,中國大陸
-  # Mainland Max-rules
-  #- RULE-SET,Mainland Max-rules,中國大陸
-  #- DOMAIN,Mainland Max Domain-rules,中國大陸
-  #- IPCIDR,Mainland Max Domain IP-rules,中國大陸
-  #- GEOIP,CN,DIRECT
+  - RULE-SET,Mainland-rules,中國大陸
+  - RULE-SET,Mainland IP-rules,中國大陸
+  - GEOIP,CN,中國大陸
 
-# ⚠注意：本配置目前主流使用ASN規則作為中國內地分流，如不想使用，請在ASN規則前面加#號注釋，同時把Mainland-rules、MainlandIP-rules及GEOIP前面的#號刪除放行使其生效。
-#- MATCH,漏網之魚
+  # ⚠注意：本配置已啟用 Mainland-rules、Mainland IP-rules 及 GEOIP 作為中國內地分流；如改用 ASN-CN，請取消 ASN-CN 註釋並註釋以上三行。
+  - MATCH,Outside
+
 script:
   shortcuts:
     quic: network == 'udp' and dst_port == 443
-
