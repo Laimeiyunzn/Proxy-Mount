@@ -1031,7 +1031,7 @@ rules:
 
   # 軟件分流規則
   #- PROCESS-NAME,Stash,Hong Kong
-  #- PROCESS-NAME,Gemini,工具類｜Artificial Intelligence
+  - PROCESS-NAME,Gemini,工具類｜Artificial Intelligence
   #- PROCESS-NAME,ChatGPT Classic,工具類｜Artificial Intelligence
   #- PROCESS-NAME,Claude,工具類｜Artificial Intelligence
 
