@@ -324,6 +324,22 @@ proxy-groups:
       - Macau
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Apple.png
 
+  # Apple 外區策略組
+  - name: Apple News
+    type: select
+    proxies:
+      - United States American
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Apple_News.png
+    hidden: true
+
+  # Apple 外區策略組
+  - name: Apple Siri
+    type: select
+    proxies:
+      - United States American
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Siri.png
+    hidden: true
+
   # 小紅書策略組
   - name: 小紅書
     type: select
@@ -1056,9 +1072,9 @@ rules:
   - RULE-SET,FitnessPlus Domain-rules,Apple
   - RULE-SET,AppleMail Domain-rules,Apple
   - RULE-SET,AppleMusic Domain-rules,Apple
-  - RULE-SET,AppleNews Domain-rules,Apple
+  - RULE-SET,AppleNews Domain-rules,Apple News
   - RULE-SET,AppleTV Domain-rules,Apple
-  - RULE-SET,Siri Domain-rules,Apple
+  - RULE-SET,Siri Domain-rules,Apple Siri
   - RULE-SET,TestFlight Domain-rules,Apple
   - RULE-SET,尋找 Domain-rules,Apple
   - RULE-SET,AppleProxy Domain-rules,Apple
