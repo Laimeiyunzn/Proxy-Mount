@@ -1,4 +1,4 @@
-# NAME: Lucasfilm Entertainment Companies, LTD /DCPVault- 
+# NAME: Lucasfilm Entertainment Companies, LTD/atris.media
 # AUTHOR: Laimeiyunzn
 # REPO: https://github.com/Laimeiyunzn/Proxy-Mount
 # UPDATED: 2026-12-09 10:03:56
@@ -20,4 +20,3 @@ payload:
   - DOMAIN-KEYWORD,atris
   - DOMAIN-KEYWORD,lucasfilm
   - DOMAIN-SUFFIX,ok2static2.oktacdn.com
-  - DOMAIN,dcpvault.disney.com
