@@ -6,12 +6,14 @@
 # DOMAIN-SUFFIX: 3
 # TOTAL: 8
 payload:
+  - DOMAIN,login.okta.com
   - DOMAIN,data.pendo.io
   - DOMAIN,ok2static2.oktacdn.com
   - DOMAIN,lucasfilm.okta.com
   - DOMAIN,atris.media
   - DOMAIN,events.atris.media
   - DOMAIN,la.vpams.com
+  - DOMAIN,oktacdn.com
   - DOMAIN-SUFFIX,lucasfilm.okta.com
   - DOMAIN-SUFFIX,atris.media
   - DOMAIN-SUFFIX,okta.com
@@ -20,3 +22,4 @@ payload:
   - DOMAIN-KEYWORD,atris
   - DOMAIN-KEYWORD,lucasfilm
   - DOMAIN-SUFFIX,ok2static2.oktacdn.com
+  - DOMAIN-SUFFIX,oktacdn.com
