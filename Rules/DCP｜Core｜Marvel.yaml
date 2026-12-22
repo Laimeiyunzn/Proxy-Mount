@@ -2,10 +2,13 @@
 # AUTHOR: Laimeiyunzn
 # REPO: https://github.com/Laimeiyunzn/Proxy-Mount
 # UPDATED: 2026-12-09 10:03:56
-# DOMAIN: 5
+# DOMAIN: 3
 # DOMAIN-SUFFIX: 3
-# TOTAL: 8
+# TOTAL: 6
 payload:
   - DOMAIN,dcpvault.disney.com
   - DOMAIN,marvel.5thkind.com
+  - DOMAIN,la.vpams.com
+  - DOMAIN-SUFFIX,marvel.5thkind.com
+  - DOMAIN-SUFFIX,dcpvault.disney.com
   - DOMAIN,la.vpams.com
