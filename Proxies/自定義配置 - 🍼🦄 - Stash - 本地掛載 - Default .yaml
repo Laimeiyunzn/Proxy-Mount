@@ -434,7 +434,7 @@ proxy-groups:
       - DIRECT
       - Hong Kong
       - United States American
-    icon: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Stoverride/Picture/MyID.png
+    icon: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Stoverride/Picture/MyID.png
     
   # Lucasfilm Entertainment Companies LTD｜atris.media策略組
   - name: Lucasfilm Entertainment Companies LTD｜atris.media
@@ -444,7 +444,7 @@ proxy-groups:
       - Singapore
       - United States American
       - Japan
-    icon: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Stoverride/Picture/Lucasfilm Entertainment Companies LTD.png
+    icon: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Stoverride/Picture/Lucasfilm Entertainment Companies LTD.png
 
   # 社交媒體策略組
   - name: 社交媒體
