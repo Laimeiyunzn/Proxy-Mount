@@ -6,16 +6,20 @@
 # DOMAIN-SUFFIX: 3
 # TOTAL: 8
 payload:
+  # Adobe Firefly / Core
+  - DOMAIN-SUFFIX,firefly.adobe.com
+  - DOMAIN-SUFFIX,firefly.adobe.io
+
+payload:
+  - DOMAIN,atris.media
   - DOMAIN,login.okta.com
   - DOMAIN,data.pendo.io
   - DOMAIN,ok2static2.oktacdn.com
   - DOMAIN,lucasfilm.okta.com
-  - DOMAIN,atris.media
   - DOMAIN,events.atris.media
   - DOMAIN,la.vpams.com
   - DOMAIN,oktacdn.com
   - DOMAIN-SUFFIX,lucasfilm.okta.com
-  - DOMAIN-SUFFIX,atris.media
   - DOMAIN-SUFFIX,okta.com
   - DOMAIN-SUFFIX,lucasfilm.okta
   - DOMAIN-SUFFIX,amazonaws.com
