@@ -427,16 +427,24 @@ proxy-groups:
       - DIRECT
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Stack.png
 
+   # DCP｜Core｜Marvel策略組
+  - name: DCP｜Core｜Marvel
+    type: select
+    proxies:
+      - DIRECT
+      - Hong Kong
+      - United States American
+    icon: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Stoverride/Picture/MyID.png
+    
   # Lucasfilm Entertainment Companies LTD｜atris.media策略組
   - name: Lucasfilm Entertainment Companies LTD｜atris.media
     type: select
     proxies:
-      - Hong Kong
+      - DIRECT
       - Singapore
       - United States American
       - Japan
-      - DIRECT
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Stack.png
+    icon: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Stoverride/Picture/Lucasfilm Entertainment Companies LTD.png
 
   # 社交媒體策略組
   - name: 社交媒體
@@ -946,13 +954,19 @@ rule-providers:
     name: Speedtest
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Speedtest/Speedtest.yaml
 
-
-  #DCP｜LFL｜atris｜Core規則
-  DCP｜LFL｜atris｜Core-rules:
+#DCP｜Core｜MarvelS規則
+  DCP｜Core｜Marvel-rules:
     behavior: classical
     interval: 86400
-    name: DCP｜LFL｜atris｜Core
-    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/DCP｜LFL｜atris｜Core.yaml
+    name: DCP｜Core｜Marvel
+    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/DCP｜Core｜Marvel.yaml
+  
+  #LFL｜ATRIS規則
+  LFL｜ATRIS-rules:
+    behavior: classical
+    interval: 86400
+    name: LFL｜ATRIS
+    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/LFL｜ATRIS.yaml
 
 
   #鹹嘢規則
@@ -1054,8 +1068,11 @@ rules:
   # 插件ban分流規則
   - IP-CIDR,149.88.82.119/32,REJECT,no-resolve
 
-  # DCP｜LFL｜atris｜Core 分流規則引用
-  - RULE-SET,DCP｜LFL｜atris｜Core
+  # DCP｜Core｜Marvel 分流規則引用
+  - RULE-SET,DCP｜Core｜Marvel-rules,DCP｜Core｜Marvel
+
+  # LFL｜ATRIS 分流規則引用
+  - RULE-SET,LFL｜ATRIS-rules,LFL｜ATRIS
   
   # 防大流量下載誤傷 AI 節點
   - DOMAIN,storage.googleapis.com,Outside
