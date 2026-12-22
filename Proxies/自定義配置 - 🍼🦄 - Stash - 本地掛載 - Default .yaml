@@ -947,12 +947,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Speedtest/Speedtest.yaml
 
 
-  #Lucasfilm Entertainment Companies LTD｜atris.media規則
-  Lucasfilm Entertainment Companies LTD｜atris.media-rules:
+  #DCP｜LFL｜atris｜Core規則
+  DCP｜LFL｜atris｜Core-rules:
     behavior: classical
     interval: 86400
-    name: Lucasfilm Entertainment Companies LTD｜atris.media
-    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Rules/©%EF%B8%8FLFL.yaml
+    name: DCP｜LFL｜atris｜Core
+    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/refs/heads/Proxies/Rules/DCP｜LFL｜atris｜Core.yaml
 
 
   #鹹嘢規則
@@ -1054,9 +1054,9 @@ rules:
   # 插件ban分流規則
   - IP-CIDR,149.88.82.119/32,REJECT,no-resolve
 
-  # Lucasfilm Entertainment Companies LTD｜atris.media 分流規則引用
-  - RULE-SET,Lucasfilm Entertainment Companies LTD｜atris.media-rules,Lucasfilm Entertainment Companies LTD｜atris.media
-
+  # DCP｜LFL｜atris｜Core 分流規則引用
+  - RULE-SET,DCP｜LFL｜atris｜Core
+  
   # 防大流量下載誤傷 AI 節點
   - DOMAIN,storage.googleapis.com,Outside
 
