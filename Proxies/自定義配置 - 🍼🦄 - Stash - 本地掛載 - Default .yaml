@@ -976,11 +976,11 @@ rule-providers:
     name: MissAV
     url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Rules/MissAV.yaml
 
-  Pornhub-rules:
-    behavior: classical
-    interval: 86400
-    name: Pornhub
-    url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Rules/Pornhub.yaml
+  #Pornhub-rules:
+    #behavior: classical
+    #interval: 86400
+    #name: Pornhub
+    #url: https://raw.githubusercontent.com/Laimeiyunzn/Proxy-Mount/Proxies/Rules/Pornhub.yaml
 
   iyaofans-rules:
     behavior: classical
@@ -1168,7 +1168,7 @@ rules:
 
   # 鹹嘢 分流規則引用
   - RULE-SET,MissAV-rules,鹹嘢
-  - RULE-SET,Pornhub-rules,鹹嘢
+  #- RULE-SET,Pornhub-rules,鹹嘢
   - RULE-SET,iyaofans-rules,鹹嘢
 
   # Wikipedia分流規則引用
