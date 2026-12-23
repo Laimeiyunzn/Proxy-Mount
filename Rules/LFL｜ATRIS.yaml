@@ -6,11 +6,6 @@
 # DOMAIN-SUFFIX: 3
 # TOTAL: 8
 payload:
-  # Adobe Firefly / Core
-  - DOMAIN-SUFFIX,firefly.adobe.com
-  - DOMAIN-SUFFIX,firefly.adobe.io
-
-payload:
   - DOMAIN,atris.media
   - DOMAIN,login.okta.com
   - DOMAIN,data.pendo.io
