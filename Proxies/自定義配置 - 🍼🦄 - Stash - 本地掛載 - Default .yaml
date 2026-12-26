@@ -334,7 +334,7 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Apple_Music.png
 
   # Apple 外區策略組
-  - name: 
+  - name: Apple News
     type: select
     proxies:
       - United States American
